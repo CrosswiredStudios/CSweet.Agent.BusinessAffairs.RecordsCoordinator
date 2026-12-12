@@ -15,7 +15,7 @@
   },
   "id": "com.csweet.business-affairs.records-coordinator",
   "name": "Records Coordinator",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": {
     "id": "com.csweet",
     "name": "C-Sweet"
@@ -138,6 +138,7 @@
   },
   "ui": [],
   "catalog": {
+    "license": { "spdxId": "LicenseRef-Unspecified" },
     "summary": "Reviews evidence categories for permits, annual reports, agreements, governance and privacy records.",
     "longDescription": "Reviews evidence categories for permits, annual reports, agreements, governance and privacy records. Returns up to three administrative follow-up topics for the requesting agent. Cannot advise, sign, pay or file.",
     "accentColor": "#266461",
