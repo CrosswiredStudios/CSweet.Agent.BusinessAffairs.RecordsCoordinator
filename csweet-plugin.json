@@ -1,0 +1,158 @@
+{
+  "$schema": "https://raw.githubusercontent.com/CrosswiredStudios/CSweet.Agent.Sdk/main/schemas/csweet-plugin.v2.schema.json",
+  "manifestVersion": "2.0",
+  "kind": "agent",
+  "rolePolicy": {
+    "baseType": "individual-contributor",
+    "profile": "individual-contributor.v1",
+    "requiresProject": false,
+    "declaredRoleKeys": [
+      "records-coordinator"
+    ],
+    "specializationKeys": [
+      "record-checklist"
+    ]
+  },
+  "id": "com.csweet.business-affairs.records-coordinator",
+  "name": "Records Coordinator",
+  "version": "0.1.0",
+  "publisher": {
+    "id": "com.csweet",
+    "name": "C-Sweet"
+  },
+  "runtime": {
+    "type": "dotnet-project",
+    "projectPath": "src/CSweet.Agent.BusinessAffairs.RecordsCoordinator/CSweet.Agent.BusinessAffairs.RecordsCoordinator.csproj",
+    "targetFramework": "net10.0",
+    "defaultActivationMode": "OnDemand",
+    "defaultTickFrequencySeconds": 300,
+    "supportsMultipleInstallations": true,
+    "maximumConcurrentJobs": 1
+  },
+  "protocol": {
+    "minimumVersion": "2.0",
+    "maximumVersion": "2.x"
+  },
+  "provides": [
+    {
+      "name": "business-affairs.record-checklist.v1",
+      "description": "Reviews evidence categories for permits, annual reports, agreements, governance and privacy records.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9:_-]+$"
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "permit",
+              "annual-report",
+              "agreement",
+              "governance",
+              "privacy"
+            ]
+          },
+          "facts": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "enum": [
+                "source=notice",
+                "source=registry",
+                "source=agreement",
+                "source=calendar",
+                "have=agency",
+                "have=location",
+                "have=instructions",
+                "have=receipt",
+                "have=copy",
+                "have=parties",
+                "have=notice",
+                "have=renewal",
+                "have=agenda",
+                "have=minutes",
+                "have=decisions",
+                "have=approvals",
+                "have=data-types",
+                "have=purposes",
+                "have=recipients",
+                "have=retention"
+              ]
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "idempotencyKey",
+          "topic",
+          "facts"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "checks": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "enum": [
+                "source",
+                "receipt",
+                "renewal",
+                "governance",
+                "retention",
+                "privacy",
+                "notice"
+              ]
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "checks"
+        ],
+        "additionalProperties": false
+      },
+      "executionTimeoutSeconds": 30,
+      "idempotency": "caller-key",
+      "riskClass": "standard"
+    }
+  ],
+  "requires": [],
+  "events": {
+    "subscribes": []
+  },
+  "configuration": [],
+  "credentials": [],
+  "webAccess": {
+    "mode": "None",
+    "rules": []
+  },
+  "ui": [],
+  "catalog": {
+    "summary": "Reviews evidence categories for permits, annual reports, agreements, governance and privacy records.",
+    "longDescription": "Reviews evidence categories for permits, annual reports, agreements, governance and privacy records. Returns up to three administrative follow-up topics for the requesting agent. Cannot advise, sign, pay or file.",
+    "accentColor": "#266461",
+    "category": "Business Affairs",
+    "role": {
+      "key": "records-coordinator",
+      "name": "Records Coordinator"
+    },
+    "keywords": [
+      "permit",
+      "annual-report",
+      "agreement",
+      "governance",
+      "privacy"
+    ],
+    "documentationUrl": "README.md"
+  }
+}
